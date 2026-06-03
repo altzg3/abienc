@@ -1,0 +1,13 @@
+{
+  "name": "abienc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "author": "Noah Harper",
+  "bin": {
+    "abienc": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}
