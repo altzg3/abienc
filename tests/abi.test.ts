@@ -40,6 +40,18 @@ test('address and uint256 fill two words', () => {
   assert.ok(calldata.endsWith('64'));
 });
 
+test('bool encodes as a single word', () => {
+  const abi = [{ type: 'function', name: 'flip', inputs: [{ type: 'bool' }] }];
+  const calldata = encodeCalldata(abi, 'flip', ['true']);
+  assert.equal(calldata.slice(10), '0'.repeat(63) + '1');
+});
+
+test('bytes4 is right padded', () => {
+  const abi = [{ type: 'function', name: 'kind', inputs: [{ type: 'bytes4' }] }];
+  const body = encodeCalldata(abi, 'kind', ['0xdeadbeef']).slice(10);
+  assert.equal(body, 'deadbeef' + '0'.repeat(56));
+});
+
 test('dynamic string uses an offset tail', () => {
   const abi = [{ type: 'function', name: 'tag', inputs: [{ type: 'string' }] }];
   const body = encodeCalldata(abi, 'tag', ['hi']).slice(10);
